@@ -125,6 +125,10 @@ public class Http2AsyncUpgradeHandler extends Http2UpgradeHandler {
             log.debug(sm.getString("upgradeHandler.rst.debug", connectionId,
                     Integer.toString(se.getStreamId()), se.getError(), se.getMessage()));
         }
+
+        // Treat a sent reset like a received reset and increment the overhead count
+        increaseOverheadCount(getProtocol().getOverheadResetFactor());
+
         // Write a RST frame
         byte[] rstFrame = new byte[13];
         // Length
